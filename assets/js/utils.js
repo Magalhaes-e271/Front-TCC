@@ -89,7 +89,8 @@
             } catch { /* resposta de erro em texto */
             }
             if (!resposta.ok) {
-                if (resposta.status === 401 && auth) sair();
+                // Verificacao de login desativada temporariamente:
+                // if (resposta.status === 401 && auth) sair();
                 const mensagem = typeof conteudo === 'string' ? conteudo : conteudo?.message || conteudo?.detail;
                 const erro = new Error(mensagem || `Não foi possível concluir a operação (${resposta.status}).`);
                 erro.status = resposta.status;
@@ -106,10 +107,16 @@
     }
 
     async function exigirSessao() {
-        if (!sessao?.token) {
-            sair();
-            throw new Error('Faça login para continuar.');
-        }
+        // Verificacao de login desativada temporariamente:
+        // if (!sessao?.token) {
+        //     sair();
+        //     throw new Error('Faça login para continuar.');
+        // }
+        if (!sessao?.token) return {
+            id: 0,
+            tipoUsuario: 'PROFISSIONAL',
+            perfil: {nome: 'Modo de edição'}
+        };
         if (!carregamento) {
             carregamento = requisicao('/usuario/me').then(usuario => {
                 sessao.usuario = usuario;
