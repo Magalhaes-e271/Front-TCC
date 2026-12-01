@@ -44,7 +44,7 @@
         limparCacheAvatar();
         imagens.forEach(url => URL.revokeObjectURL(url));
         imagens.clear();
-        // if (redirecionar) location.replace('login.html');
+        if (redirecionar) location.replace('login.html');
     }
 
     function guardarSessao(dados) {
@@ -68,7 +68,7 @@
                 sair();
                 throw new Error('Faça login para continuar.');
             }
-            headers.set('Authorization', `Bearer ${sessao.token}`);
+            if (sessao?.token) headers.set('Authorization', `Bearer ${sessao.token}`);
         }
         const form = dados instanceof FormData;
         if (dados !== undefined && !form) headers.set('Content-Type', 'application/json');

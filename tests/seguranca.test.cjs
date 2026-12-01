@@ -77,7 +77,7 @@ test('desativação envia senha e prova ao servidor e mantém proteção quando 
  assert.match(p.el('mfa-mensagem').textContent,/já utilizado/);assert.equal(p.el('mfa-gerenciar').hidden,false);
  permitir=true;await p.submit('mfa-gerenciar',botao);assert.equal(p.el('mfa-gerenciar').hidden,true);assert.equal(p.el('mfa-preparar').hidden,false);assert.equal(p.el('mfa-senha-prova').value,'');
 });
-test('sem chave configurada e em conta de aluno não oferece ativação',async t=>{
+test('sem chave configurada e em conta de paciente não oferece ativação',async t=>{
  const p=await pagina('seguranca.html',['utils.js','seguranca.js'],()=>({ativo:false,disponivel:false,codigosRestantes:0}));t.after(p.close);assert.equal(p.el('mfa-preparar').hidden,true);assert.match(p.el('mfa-explicacao').textContent,/responsável pelo servidor/);
  const q=await pagina('seguranca.html',['utils.js','seguranca.js'],()=>{throw new Error('Não deve consultar configuração profissional.');},{...usuario,tipoUsuario:'PACIENTE'});t.after(q.close);assert.equal(q.el('mfa-configuracao').hidden,true);assert.equal(q.chamadas.filter(c=>c.rota==='/auth/mfa').length,0);
 });

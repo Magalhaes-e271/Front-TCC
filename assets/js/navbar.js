@@ -17,7 +17,7 @@
     if (!botaoProfissionais || u?.tipoUsuario !== 'PROFISSIONAL' || notificacaoConsultada) return;
     notificacaoConsultada = true;
     try {
-      const relacoes = await Oficina.get('/usuario-aluno');
+      const relacoes = await Oficina.get('/usuario-paciente');
       if (!Array.isArray(relacoes)) {
         throw new Error('O servidor não retornou uma lista válida de solicitações.');
       }

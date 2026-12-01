@@ -24,7 +24,12 @@ test('erros textuais e JSON são lidos uma vez e preservam mensagens',async()=>{
   await a.api.login(login.email,'x');estado=1;await assert.rejects(a.api.post('/usuario/criar',{}),/E-mail duplicado/);
   estado=2;await assert.rejects(a.api.get('/paciente/12'),/Paciente não autorizado/);assert.ok(a.api.usuario());
 });
-test('401 limpa sessão e rascunho de paciente e leva ao login',async()=>{
+test('requisição protegida sem sessão redireciona ao login',async()=>{
+  let chamadas=0;const a=ambiente(async()=>{chamadas++;return new Response('[]',{status:200})});
+  await assert.rejects(a.api.get('/paciente'),/Faça login para continuar/);
+  assert.equal(chamadas,0);assert.equal(a.location.destino,'login.html');
+});
+test('401 limpa a sessão expirada e redireciona ao login',async()=>{
   let logado=false;const a=ambiente(async()=>logado?new Response('{"message":"Sessão expirada."}',{status:401}):new Response(JSON.stringify(retornoLogin),{status:200}));
   await a.api.login(login.email,'x');a.sessionStorage.setItem('oficina.paciente','{"nome":"Teste"}');logado=true;
   await assert.rejects(a.api.get('/usuario/me'),/expirada/);assert.equal(a.location.destino,'login.html');assert.equal(a.localStorage.getItem('oficina.sessao'),null);assert.equal(a.sessionStorage.getItem('oficina.paciente'),null);

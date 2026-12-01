@@ -1,16 +1,16 @@
-/* Criação de alunos: identidade do cadastro profissional, com guia lateral. */
-.cadastro-aluno {
-  --aluno-suave: #f7f9fe;
-  --aluno-guia: #eef2ff;
-  --aluno-realce: #e1e8ff;
+/* Criação de pacientes: identidade do cadastro profissional, com guia lateral. */
+.cadastro-paciente {
+  --paciente-suave: #f7f9fe;
+  --paciente-guia: #eef2ff;
+  --paciente-realce: #e1e8ff;
   padding: 38px 24px 22px;
 }
-html[data-tema="escuro"] .cadastro-aluno {
-  --aluno-suave: #1c273b;
-  --aluno-guia: #202d48;
-  --aluno-realce: #30436b;
+html[data-tema="escuro"] .cadastro-paciente {
+  --paciente-suave: #1c273b;
+  --paciente-guia: #202d48;
+  --paciente-realce: #30436b;
 }
-.aluno-card {
+.paciente-card {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
@@ -20,23 +20,23 @@ html[data-tema="escuro"] .cadastro-aluno {
   background: var(--branco);
   box-shadow: var(--sombra-card);
 }
-.aluno-cabecalho {
+.paciente-cabecalho {
   min-height: 86px;
   padding: 20px 30px;
   background: var(--branco);
 }
-.aluno-cabecalho .btn-voltar {
+.paciente-cabecalho .btn-voltar {
   width: 44px;
   height: 44px;
   border-color: var(--borda);
 }
-.aluno-cabecalho .marca {
+.paciente-cabecalho .marca {
   font-size: 18px;
 }
-.aluno-cabecalho .selo {
-  background: var(--aluno-guia);
+.paciente-cabecalho .selo {
+  background: var(--paciente-guia);
 }
-.aluno-layout {
+.paciente-layout {
   display: grid;
   grid-template-columns: 304px minmax(0, 1fr);
 }
@@ -45,7 +45,7 @@ html[data-tema="escuro"] .cadastro-aluno {
   flex-direction: column;
   padding: 38px 28px 28px;
   border-right: 1px solid var(--borda);
-  background: var(--aluno-guia);
+  background: var(--paciente-guia);
 }
 .icone-guia {
   display: grid;
@@ -89,14 +89,14 @@ html[data-tema="escuro"] .cadastro-aluno {
   font-size: 13px;
   line-height: 1.8;
 }
-.passos-aluno {
+.passos-paciente {
   display: grid;
   gap: 10px;
   margin: 34px -8px 30px;
   padding: 0;
   list-style: none;
 }
-.passos-aluno li {
+.passos-paciente li {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -116,12 +116,12 @@ html[data-tema="escuro"] .cadastro-aluno {
   font-size: 11px;
   font-weight: 700;
 }
-.passos-aluno li > div {
+.passos-paciente li > div {
   display: grid;
   min-width: 0;
   gap: 5px;
 }
-.passos-aluno strong {
+.passos-paciente strong {
   color: var(--suave);
   font-size: 12px;
   font-weight: 600;
@@ -129,20 +129,20 @@ html[data-tema="escuro"] .cadastro-aluno {
 .passo-texto-curto {
   display: none;
 }
-.passos-aluno div > span {
+.passos-paciente div > span {
   color: var(--suave);
   font-size: 11px;
   line-height: 1.4;
 }
-.passos-aluno li[aria-current="step"] {
+.passos-paciente li[aria-current="step"] {
   border-color: var(--borda);
   background: var(--branco);
   box-shadow: 0 3px 10px rgba(26, 26, 46, 0.03);
 }
-.passos-aluno [aria-current="step"] strong {
+.passos-paciente [aria-current="step"] strong {
   color: var(--azul);
 }
-.passos-aluno [aria-current="step"] .passo-numero {
+.passos-paciente [aria-current="step"] .passo-numero {
   border-color: var(--azul);
   background: var(--azul);
   color: var(--texto-inverso, #fff);
@@ -164,39 +164,39 @@ html[data-tema="escuro"] .cadastro-aluno {
   flex: 0 0 21px;
   color: var(--azul);
 }
-.aluno-conteudo {
+.paciente-conteudo {
   min-width: 0;
   padding: 39px 42px 24px;
 }
-.introducao-aluno {
+.introducao-paciente {
   margin-bottom: 31px;
 }
-.introducao-aluno .sobretitulo {
+.introducao-paciente .sobretitulo {
   margin-bottom: 12px;
   font-size: 10px;
   letter-spacing: 1.5px;
 }
-.introducao-aluno h1 {
+.introducao-paciente h1 {
   margin-bottom: 14px;
   font-size: clamp(29px, 3.2vw, 36px);
   line-height: 1.16;
 }
-.introducao-aluno > p:last-child {
+.introducao-paciente > p:last-child {
   max-width: 520px;
   margin: 0;
   color: var(--suave);
   font-size: 13px;
   line-height: 1.8;
 }
-.dados-aluno,
-.foto-aluno {
+.dados-paciente,
+.foto-paciente {
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
-.dados-aluno legend,
-.foto-aluno legend {
+.dados-paciente legend,
+.foto-paciente legend {
   padding: 0;
   color: var(--texto);
   font-size: 13px;
@@ -209,7 +209,7 @@ html[data-tema="escuro"] .cadastro-aluno {
   font-size: 11px;
   line-height: 1.5;
 }
-.campos-aluno {
+.campos-paciente {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
@@ -217,38 +217,38 @@ html[data-tema="escuro"] .cadastro-aluno {
 .campo-inteiro {
   grid-column: 1/-1;
 }
-.cadastro-aluno .campo input,
-.cadastro-aluno .campo textarea {
+.cadastro-paciente .campo input,
+.cadastro-paciente .campo textarea {
   min-height: 61px;
-  background: var(--aluno-suave);
+  background: var(--paciente-suave);
 }
-.cadastro-aluno .campo input:focus,
-.cadastro-aluno .campo textarea:focus {
+.cadastro-paciente .campo input:focus,
+.cadastro-paciente .campo textarea:focus {
   background: var(--branco);
 }
-.cadastro-aluno .campo textarea {
+.cadastro-paciente .campo textarea {
   min-height: 205px;
   resize: vertical;
 }
-.parte-aluno[hidden] {
+.parte-paciente[hidden] {
   display: none;
 }
-.parte-aluno > h2 {
+.parte-paciente > h2 {
   margin: 0;
   font-size: 15px;
   line-height: 1.5;
 }
-.aviso-vinculo-aluno {
+.aviso-vinculo-paciente {
   margin: 24px 0 0;
   padding: 16px 18px;
   border: 1px solid var(--borda);
   border-radius: 14px;
-  background: var(--aluno-guia);
+  background: var(--paciente-guia);
   color: var(--suave);
   font-size: 12px;
   line-height: 1.7;
 }
-.voltar-etapa-aluno {
+.voltar-etapa-paciente {
   min-height: 44px;
   padding: 8px 0;
   border: 0;
@@ -265,7 +265,7 @@ html[data-tema="escuro"] .cadastro-aluno {
   padding: 18px;
   border: 1px solid var(--borda);
   border-radius: 14px;
-  background: var(--aluno-guia);
+  background: var(--paciente-guia);
 }
 .profissional-automatico strong {
   color: var(--texto);
@@ -284,16 +284,16 @@ html[data-tema="escuro"] .cadastro-aluno {
   letter-spacing: 0.6px;
   text-transform: uppercase;
 }
-.busca-equipe-aluno {
+.busca-equipe-paciente {
   display: flex;
   align-items: stretch;
   gap: 10px;
 }
-.busca-equipe-aluno .campo {
+.busca-equipe-paciente .campo {
   flex: 1;
   min-width: 0;
 }
-.botao-equipe-aluno {
+.botao-equipe-paciente {
   padding: 10px 15px;
   border: 1px solid var(--borda);
   border-radius: 12px;
@@ -302,14 +302,14 @@ html[data-tema="escuro"] .cadastro-aluno {
   font-size: 12px;
   font-weight: 600;
 }
-.resultados-equipe-aluno {
+.resultados-equipe-paciente {
   display: grid;
   gap: 9px;
   max-height: 310px;
   margin-top: 16px;
   overflow-y: auto;
 }
-.opcao-equipe-aluno {
+.opcao-equipe-paciente {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -318,31 +318,31 @@ html[data-tema="escuro"] .cadastro-aluno {
   border-radius: 12px;
   cursor: pointer;
 }
-.opcao-equipe-aluno:has(input:checked) {
+.opcao-equipe-paciente:has(input:checked) {
   border-color: var(--azul);
-  background: var(--aluno-guia);
+  background: var(--paciente-guia);
 }
-.opcao-equipe-aluno input {
+.opcao-equipe-paciente input {
   flex-shrink: 0;
   width: 18px;
   height: 18px;
   accent-color: var(--azul);
 }
-.opcao-equipe-aluno > span {
+.opcao-equipe-paciente > span {
   display: grid;
   gap: 5px;
   min-width: 0;
 }
-.opcao-equipe-aluno strong {
+.opcao-equipe-paciente strong {
   font-size: 13px;
   overflow-wrap: anywhere;
 }
-.opcao-equipe-aluno small {
+.opcao-equipe-paciente small {
   color: var(--suave);
   font-size: 11px;
   overflow-wrap: anywhere;
 }
-.selecionados-equipe-aluno {
+.selecionados-equipe-paciente {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -350,33 +350,33 @@ html[data-tema="escuro"] .cadastro-aluno {
   padding: 0;
   list-style: none;
 }
-.selecionados-equipe-aluno button {
+.selecionados-equipe-paciente button {
   max-width: 100%;
   padding: 8px 11px;
   border: 1px solid var(--borda);
   border-radius: 10px;
-  background: var(--aluno-guia);
+  background: var(--paciente-guia);
   color: var(--azul);
   font-size: 11px;
   overflow-wrap: anywhere;
 }
-.ajuda-aluno {
+.ajuda-paciente {
   display: block;
   margin: 9px 2px 0;
   color: var(--suave);
   font-size: 11px;
   line-height: 1.6;
 }
-.foto-aluno {
+.foto-paciente {
   margin-top: 28px;
 }
-.foto-aluno legend > span {
+.foto-paciente legend > span {
   margin-left: 8px;
   color: var(--suave);
   font-size: 10px;
   font-weight: 400;
 }
-.foto-conteudo-aluno {
+.foto-conteudo-paciente {
   display: flex;
   align-items: center;
   gap: 21px;
@@ -384,7 +384,7 @@ html[data-tema="escuro"] .cadastro-aluno {
   padding: 19px;
   border: 1px dashed var(--borda);
   border-radius: 17px;
-  background: var(--aluno-suave);
+  background: var(--paciente-suave);
 }
 .foto-miniatura {
   display: grid;
@@ -395,7 +395,7 @@ html[data-tema="escuro"] .cadastro-aluno {
   flex: 0 0 88px;
   border: 1px solid var(--borda);
   border-radius: 24px;
-  background: var(--aluno-realce);
+  background: var(--paciente-realce);
   color: var(--azul);
 }
 .foto-miniatura svg {
@@ -409,16 +409,16 @@ html[data-tema="escuro"] .cadastro-aluno {
   height: 100%;
   object-fit: cover;
 }
-.foto-acoes-aluno {
+.foto-acoes-paciente {
   min-width: 0;
 }
-.foto-acoes-aluno > p:first-child {
+.foto-acoes-paciente > p:first-child {
   margin: 0 0 11px;
   color: var(--suave);
   font-size: 11px;
   line-height: 1.6;
 }
-.foto-botoes-aluno {
+.foto-botoes-paciente {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -456,7 +456,7 @@ html[data-tema="escuro"] .cadastro-aluno {
   outline: 3px solid var(--azul);
   outline-offset: 3px;
 }
-.remover-foto-aluno {
+.remover-foto-paciente {
   min-height: 38px;
   padding: 6px 0;
   border: 0;
@@ -466,7 +466,7 @@ html[data-tema="escuro"] .cadastro-aluno {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.remover-foto-aluno:hover {
+.remover-foto-paciente:hover {
   color: var(--erro);
 }
 .foto-nome {
@@ -476,11 +476,11 @@ html[data-tema="escuro"] .cadastro-aluno {
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-.foto-acoes-aluno .erro-campo {
+.foto-acoes-paciente .erro-campo {
   margin-top: 8px;
   font-size: 11px;
 }
-.acoes-aluno {
+.acoes-paciente {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -488,13 +488,13 @@ html[data-tema="escuro"] .cadastro-aluno {
   padding-top: 22px;
   border-top: 1px solid var(--borda);
 }
-.contador-aluno {
+.contador-paciente {
   margin-right: auto;
   color: var(--suave);
   font-size: 11px;
   line-height: 1.6;
 }
-.btn-continuar-aluno {
+.btn-continuar-paciente {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -512,25 +512,25 @@ html[data-tema="escuro"] .cadastro-aluno {
     background-color var(--transicao-rapida),
     border-color var(--transicao-rapida);
 }
-.btn-continuar-aluno:hover {
+.btn-continuar-paciente:hover {
   border-color: var(--azul-hover);
   background: var(--azul-hover);
 }
-.btn-continuar-aluno svg {
+.btn-continuar-paciente svg {
   width: 18px;
   height: 18px;
 }
-.nota-cadastro-aluno {
+.nota-cadastro-paciente {
   margin: 13px 0 0;
   color: var(--suave);
   font-size: 10px;
   line-height: 1.7;
   text-align: right;
 }
-.cadastro-aluno .api-mensagem {
+.cadastro-paciente .api-mensagem {
   margin: 22px 0 0;
 }
-.assinatura-aluno {
+.assinatura-paciente {
   margin: 19px 0 0;
   color: var(--suave);
   font-size: 10px;
@@ -539,7 +539,7 @@ html[data-tema="escuro"] .cadastro-aluno {
   text-align: center;
 }
 @media (max-width: 900px) {
-  .aluno-layout {
+  .paciente-layout {
     grid-template-columns: 244px minmax(0, 1fr);
   }
   .guia-cadastro {
@@ -548,32 +548,32 @@ html[data-tema="escuro"] .cadastro-aluno {
   .guia-introducao h2 {
     font-size: 27px;
   }
-  .aluno-conteudo {
+  .paciente-conteudo {
     padding: 32px 27px 24px;
   }
 }
 @media (max-width: 700px) {
-  .cadastro-aluno {
+  .cadastro-paciente {
     padding: 16px 12px 20px;
   }
-  .aluno-card {
+  .paciente-card {
     border-radius: 23px;
   }
-  .aluno-cabecalho {
+  .paciente-cabecalho {
     min-height: 75px;
     gap: 11px;
     padding: 14px 18px;
   }
-  .aluno-cabecalho .marca {
+  .paciente-cabecalho .marca {
     font-size: 16px;
   }
-  .aluno-cabecalho .selo {
+  .paciente-cabecalho .selo {
     display: none;
   }
-  .aluno-cabecalho .btn-tema {
+  .paciente-cabecalho .btn-tema {
     margin-left: auto;
   }
-  .aluno-layout {
+  .paciente-layout {
     grid-template-columns: minmax(0, 1fr);
   }
   .guia-cadastro {
@@ -585,13 +585,13 @@ html[data-tema="escuro"] .cadastro-aluno {
   .guia-rodape {
     display: none;
   }
-  .passos-aluno {
+  .passos-paciente {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
     gap: 8px;
     margin: 0;
   }
-  .passos-aluno li {
+  .passos-paciente li {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
@@ -599,25 +599,25 @@ html[data-tema="escuro"] .cadastro-aluno {
     border: 0;
     border-radius: 0;
   }
-  .passos-aluno li[aria-current="step"] {
+  .passos-paciente li[aria-current="step"] {
     border: 0;
     background: transparent;
     box-shadow: none;
   }
-  .passos-aluno li > div {
+  .passos-paciente li > div {
     gap: 0;
   }
-  .passos-aluno strong {
+  .passos-paciente strong {
     font-size: 10px;
     line-height: 1.5;
   }
-  .passos-aluno .passo-texto-longo {
+  .passos-paciente .passo-texto-longo {
     display: none;
   }
-  .passos-aluno .passo-texto-curto {
+  .passos-paciente .passo-texto-curto {
     display: inline;
   }
-  .passos-aluno div > span {
+  .passos-paciente div > span {
     display: none;
   }
   .passo-numero {
@@ -626,34 +626,34 @@ html[data-tema="escuro"] .cadastro-aluno {
     flex: 0 0 29px;
     font-size: 10px;
   }
-  .aluno-conteudo {
+  .paciente-conteudo {
     padding: 27px 22px 23px;
   }
-  .introducao-aluno {
+  .introducao-paciente {
     margin-bottom: 27px;
   }
-  .introducao-aluno .sobretitulo {
+  .introducao-paciente .sobretitulo {
     font-size: 9px;
     letter-spacing: 1.1px;
   }
-  .introducao-aluno h1 {
+  .introducao-paciente h1 {
     max-width: 290px;
     font-size: 30px;
   }
-  .introducao-aluno > p:last-child {
+  .introducao-paciente > p:last-child {
     font-size: 12px;
   }
-  .campos-aluno {
+  .campos-paciente {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
-  .busca-equipe-aluno {
+  .busca-equipe-paciente {
     flex-direction: column;
   }
-  .botao-equipe-aluno {
+  .botao-equipe-paciente {
     min-height: 43px;
   }
-  .foto-conteudo-aluno {
+  .foto-conteudo-paciente {
     gap: 14px;
     padding: 15px 13px;
   }
@@ -667,39 +667,39 @@ html[data-tema="escuro"] .cadastro-aluno {
     width: 31px;
     height: 31px;
   }
-  .foto-botoes-aluno {
+  .foto-botoes-paciente {
     gap: 4px 12px;
   }
-  .foto-aluno {
+  .foto-paciente {
     margin-top: 24px;
   }
-  .acoes-aluno {
+  .acoes-paciente {
     flex-wrap: wrap;
     align-items: flex-end;
     gap: 10px;
   }
-  .contador-aluno {
+  .contador-paciente {
     max-width: 110px;
     font-size: 10px;
   }
-  .voltar-etapa-aluno:not([hidden]) + .contador-aluno {
+  .voltar-etapa-paciente:not([hidden]) + .contador-paciente {
     flex-basis: calc(100% - 80px);
     max-width: none;
     text-align: right;
   }
-  .voltar-etapa-aluno:not([hidden]) ~ .btn-continuar-aluno {
+  .voltar-etapa-paciente:not([hidden]) ~ .btn-continuar-paciente {
     width: 100%;
   }
-  .btn-continuar-aluno {
+  .btn-continuar-paciente {
     gap: 12px;
     padding-right: 17px;
     padding-left: 17px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cadastro-aluno *,
-  .cadastro-aluno *::before,
-  .cadastro-aluno *::after {
+  .cadastro-paciente *,
+  .cadastro-paciente *::before,
+  .cadastro-paciente *::after {
     transition: none !important;
   }
 }

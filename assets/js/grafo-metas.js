@@ -55,7 +55,7 @@
     if (pais.has(numero) || depois.has(numero))
       throw new Error("Uma meta não pode ser conectada a si mesma.");
     if ([...pais, ...depois].some((n) => !porId.has(n)))
-      throw new Error("Selecione somente metas deste aluno.");
+      throw new Error("Selecione somente metas deste paciente.");
     if (pais.size > 100 || depois.size > 100)
       throw new Error("Use até 100 conexões em cada direção.");
     const resultado = metas.map((m) => {

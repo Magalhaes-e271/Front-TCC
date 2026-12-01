@@ -230,6 +230,64 @@
   margin-top: 8px;
 }
 
+html[data-tema="escuro"] .paciente-form input,
+html[data-tema="escuro"] .paciente-form textarea,
+html[data-tema="escuro"] .paciente-form-convite input,
+html[data-tema="escuro"] .paciente-form-convite select,
+html[data-tema="escuro"] .paciente-ativacao input {
+  border-color: var(--borda);
+  background: var(--fundo-suave);
+  color: var(--texto);
+  color-scheme: dark;
+}
+
+html[data-tema="escuro"] .paciente-form input:focus,
+html[data-tema="escuro"] .paciente-form textarea:focus,
+html[data-tema="escuro"] .paciente-form-convite input:focus,
+html[data-tema="escuro"] .paciente-form-convite select:focus,
+html[data-tema="escuro"] .paciente-ativacao input:focus {
+  border-color: var(--azul);
+  background: var(--branco);
+  box-shadow: 0 0 0 3px rgba(142, 166, 255, 0.14);
+}
+
+html[data-tema="escuro"] .paciente-form input[readonly] {
+  background: var(--fundo-realce);
+  color: var(--texto-secundario);
+}
+
+html[data-tema="escuro"] .paciente-form-convite,
+html[data-tema="escuro"] .paciente-ativacao {
+  border-color: var(--borda);
+  background: var(--fundo-suave);
+}
+
+html[data-tema="escuro"] .paciente-voltar,
+html[data-tema="escuro"] .paciente-metas {
+  border-color: var(--borda);
+  background: var(--branco);
+}
+
+html[data-tema="escuro"] .paciente-voltar:hover,
+html[data-tema="escuro"] .paciente-metas:hover {
+  border-color: var(--borda-realce);
+  background: var(--fundo-suave);
+}
+
+html[data-tema="escuro"] .paciente-form > .gestao-botao,
+html[data-tema="escuro"] .paciente-form-convite > .gestao-botao {
+  background: var(--azul);
+  color: var(--texto-inverso);
+}
+
+html[data-tema="escuro"] .paciente-busca .gestao-botao.secundario,
+html[data-tema="escuro"] .paciente-ativacao > .gestao-botao.secundario,
+html[data-tema="escuro"] .paciente-ativacao > div > .gestao-botao.secundario {
+  border: 1px solid var(--borda-realce);
+  background: var(--fundo-realce);
+  color: var(--azul);
+}
+
 @media (max-width: 780px) {
   .paciente-cabecalho {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

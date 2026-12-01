@@ -1002,12 +1002,12 @@
     if (labelFoto) {
       labelFoto.textContent = editando
           ? "Foto atual do perfil"
-          : "Foto de perfil (opcional)";
+          : "Foto de perfil";
     }
 
     elemento("foto-ajuda").textContent = editando
         ? "Troque sua foto na página Meu perfil."
-        : "PNG, JPEG ou GIF, até 10 MB. Opcional.";
+        : "PNG, JPEG ou GIF, até 10 MB.";
 
     elemento("concluir-sem-foto")?.remove();
 

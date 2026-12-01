@@ -34,7 +34,7 @@
         const botao=criar('button',pendente?'Cancelar convite':'Remover vínculo');botao.type='button';botao.className='gestao-botao secundario';
         botao.addEventListener('click',()=>{
           if(!confirm('Remover este vínculo de acompanhamento?'))return;
-          Oficina.ocupar(botao,async()=>{await Oficina.delete(`/usuario-aluno/${r.id}`);await equipe();mensagem('Vínculo removido.','sucesso');},aviso);
+          Oficina.ocupar(botao,async()=>{await Oficina.delete(`/usuario-paciente/${r.id}`);await equipe();mensagem('Vínculo removido.','sucesso');},aviso);
         });item.append(botao);
       }
       return item;

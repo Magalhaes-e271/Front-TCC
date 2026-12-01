@@ -8,7 +8,7 @@ const root=path.join(__dirname,'..');
 const settle=async()=>{for(let i=0;i<15;i++)await new Promise(r=>setImmediate(r));};
 const usuario={id:1,email:'profissional@example.test',tipoUsuario:'PROFISSIONAL',perfil:{id:1,nome:'Profissional Teste',cpf:'52998224725',telefone:'11900001234',dataNascimento:'1995-06-15',conteudoHtml:'<p>Apresentação</p>'}};
 const paciente={id:5,email:'paciente@example.test',criadoPorId:1,acessoHabilitado:false,perfil:{id:5,nome:'Paciente Teste',telefone:'11911112222',dataNascimento:'2015-01-02',condicoes:'Condição de teste',conteudoHtml:'<p>Descrição</p>'}};
-const rascunhoAluno={nome:paciente.perfil.nome,email:paciente.email,celular:paciente.perfil.telefone,dataNascimento:paciente.perfil.dataNascimento,condicoes:paciente.perfil.condicoes,problemas:'Descrição <teste> do aluno'};
+const rascunhoPaciente={nome:paciente.perfil.nome,email:paciente.email,celular:paciente.perfil.telefone,dataNascimento:paciente.perfil.dataNascimento,condicoes:paciente.perfil.condicoes,problemas:'Descrição <teste> do paciente'};
 async function pagina(arquivo,script,handler,{query='',hash='',rascunho=null,usuarioSessao=usuario}={}){
   const dom=new JSDOM(fs.readFileSync(path.join(root,'pages',arquivo),'utf8'),{url:`http://localhost:5500/pages/${arquivo}${query}${hash}`});
   const localStorage=dom.window.localStorage,sessionStorage=dom.window.sessionStorage;
@@ -114,7 +114,7 @@ test('registro envia multipart com anexo e visibilidade e permite responder',asy
  assert.equal(p.el('overlay-form').hidden,true);assert.equal(p.el('lista-postagens').querySelectorAll('.postagem').length,1);assert.match(p.el('meta-7').textContent,/1 registro/);
  p.el('lista-postagens').querySelector('.btn-responder').click();await settle();assert.equal(p.el('overlay-form').hidden,false);assert.match(p.el('post-titulo').value,/Re: Registro de hoje/);
 });
-test('aluno não recebe controles profissionais de criação e conclusão',async t=>{
+test('paciente não recebe controles profissionais de criação e conclusão',async t=>{
  const p=await pagina('metas.html','metas.js',lerMetas,{query:'?paciente=5',usuarioSessao:{...paciente,tipoUsuario:'PACIENTE'}});t.after(p.close);
 assert.equal(p.el('abrir-nova-meta').hidden,true);assert.equal(p.el('nova-meta-area').hidden,true);assert.equal(p.el('btn-concluir').hidden,true);assert.equal(p.el('btn-excluir-meta').hidden,true);p.el('meta-7').querySelector('button').click();await settle();await p.click('btn-concluir');await p.click('btn-excluir-meta');assert.equal(p.chamadas.filter(c=>c.method==='PATCH'||c.method==='DELETE').length,0);
 });
@@ -135,7 +135,7 @@ const p=await pagina('metas.html','metas.js',async c=>{
 p.el('meta-7').querySelector('button').click();await settle();await p.click('btn-excluir-meta');
 assert.ok(p.el('meta-7'));assert.equal(p.el('overlay-meta').hidden,false);assert.match(p.el('meta-erro').textContent,/postagens ou dependências/);
 });
-test('estado vazio mostra progresso zero e sem ID não consulta o aluno',async t=>{
+test('estado vazio mostra progresso zero e sem ID não consulta o paciente',async t=>{
  const p=await pagina('metas.html','metas.js',c=>c.rota==='/paciente/5'?paciente:[],{query:'?paciente=5'});t.after(p.close);assert.equal(p.el('metas-vazio').hidden,false);assert.equal(p.el('total-metas').textContent,'0');assert.equal(p.el('progresso-valor').textContent,'0%');
  const q=await pagina('metas.html','metas.js',()=>{throw new Error('Sem ID não deve consultar.');});t.after(q.close);assert.match(q.el('pagina-erro').textContent,/pelo painel/);assert.equal(q.chamadas.filter(c=>c.rota!=='/usuario/me').length,0);
 });

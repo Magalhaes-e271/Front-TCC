@@ -2,7 +2,7 @@
   const grid = document.getElementById('pacientes-lista');
   const erro = document.getElementById('pagina-erro');
   const recarregar = document.getElementById('recarregar');
-  const alunoCriado = Number(new URLSearchParams(location.search).get('alunoCriado'));
+  const pacienteCriado = Number(new URLSearchParams(location.search).get('pacienteCriado'));
   let carregando = false;
 
   function el(tag, classe, texto) {
@@ -59,9 +59,9 @@
       }));
       grid.replaceChildren(...cards);
       const avisos = [];
-      if (u.tipoUsuario === 'PROFISSIONAL' && alunoCriado > 0 &&
-          pacientes.some(p => Number(p.id) === alunoCriado)) {
-        avisos.push('Aluno cadastrado e adicionado à sua lista.');
+      if (u.tipoUsuario === 'PROFISSIONAL' && pacienteCriado > 0 &&
+          pacientes.some(p => Number(p.id) === pacienteCriado)) {
+        avisos.push('Paciente cadastrado e adicionado à sua lista.');
       }
       if (!pacientes.length) avisos.push('Nenhum paciente cadastrado.');
       if (metasIndisponiveis) avisos.push('Não foi possível carregar algumas metas. Atualize para tentar novamente.');
