@@ -8,7 +8,7 @@ const root=path.join(__dirname,'..');
 const settle=async()=>{for(let i=0;i<15;i++)await new Promise(r=>setImmediate(r));};
 const usuario={id:1,email:'profissional@example.test',tipoUsuario:'PROFISSIONAL',perfil:{id:1,nome:'Profissional Teste',cpf:'52998224725',telefone:'11900001234',dataNascimento:'1995-06-15',conteudoHtml:'<p>Apresentação</p>'}};
 const paciente={id:5,email:'paciente@example.test',criadoPorId:1,acessoHabilitado:false,perfil:{id:5,nome:'Paciente Teste',telefone:'11911112222',dataNascimento:'2015-01-02',condicoes:'Condição de teste',conteudoHtml:'<p>Descrição</p>'}};
-const rascunhoAluno={nome:paciente.perfil.nome,email:paciente.email,celular:paciente.perfil.telefone,dataNascimento:paciente.perfil.dataNascimento,condicoes:paciente.perfil.condicoes,problemas:'Descrição <teste> do aluno'};
+const rascunhoPaciente={nome:paciente.perfil.nome,email:paciente.email,celular:paciente.perfil.telefone,dataNascimento:paciente.perfil.dataNascimento,condicoes:paciente.perfil.condicoes,problemas:'Descrição <teste> do paciente'};
 async function pagina(arquivo,script,handler,{query='',hash='',rascunho=null,usuarioSessao=usuario}={}){
   const dom=new JSDOM(fs.readFileSync(path.join(root,'pages',arquivo),'utf8'),{url:`http://localhost:5500/pages/${arquivo}${query}${hash}`});
   const localStorage=dom.window.localStorage,sessionStorage=dom.window.sessionStorage;
@@ -89,7 +89,7 @@ test('convite de equipe mostra paciente, foto e nome do profissional convidante'
     usuarioDestinatario:{id:1,nome:'Profissional Teste'}
   };
   const p=await pagina('Profissionais.html','profissionais.js',async({rota})=>{
-    if(rota==='/usuario-aluno')return[relacao];
+    if(rota==='/usuario-paciente')return[relacao];
     if(rota==='/usuario/foto?id=5')return new Response(new Blob(['foto'],{type:'image/png'}));
     throw new Error('Rota inesperada '+rota);
   });t.after(p.close);
@@ -112,7 +112,7 @@ test('convite sem nomeConvidante sinaliza ausência do dado sem inventar um nome
     usuarioDestinatario:{id:1,nome:'Profissional Teste'}
   };
   const p=await pagina('Profissionais.html','profissionais.js',async({rota})=>{
-    if(rota==='/usuario-aluno')return[relacao];
+    if(rota==='/usuario-paciente')return[relacao];
     if(rota==='/usuario/foto?id=5')return new Response(new Blob(['foto'],{type:'image/png'}));
     throw new Error('Rota inesperada '+rota);
   });t.after(p.close);
@@ -131,7 +131,7 @@ test('vínculo entre profissionais mantém instituição sem dados de convite de
     usuarioDestinatario:{id:3,nome:'Colega',instituicao:'Escola Exemplo'}
   };
   const p=await pagina('Profissionais.html','profissionais.js',async({rota})=>{
-    if(rota==='/usuario-aluno')return[relacao];
+    if(rota==='/usuario-paciente')return[relacao];
     throw new Error('Rota inesperada '+rota);
   });t.after(p.close);
   const card=p.el('profissionais-lista').querySelector('.cartao-profissional');
@@ -158,7 +158,7 @@ test('cartão de profissional expande horário e descrição em HTML seguro',asy
     }
   };
   const p=await pagina('Profissionais.html','profissionais.js',async({rota})=>{
-    if(rota==='/usuario-aluno')return[relacao];
+    if(rota==='/usuario-paciente')return[relacao];
     throw new Error('Rota inesperada '+rota);
   });t.after(p.close);
   const card=p.el('profissionais-lista').querySelector('.cartao-profissional');
@@ -221,22 +221,22 @@ test('cadastro conclui sem convites e abre a lista do profissional autenticado',
     if(rota.startsWith('/usuario/buscar'))return[usuario];
     if(rota==='/paciente/criar'&&method==='POST'){
       assert.equal(body.email,paciente.email);
-      assert.equal(body.perfilUsuario.nome,rascunhoAluno.nome);
-      assert.equal(body.perfilUsuario.telefone,rascunhoAluno.celular);
-      assert.equal(body.perfilUsuario.dataNascimento,rascunhoAluno.dataNascimento);
-      assert.equal(body.perfilUsuario.condicoes,rascunhoAluno.condicoes);
-      assert.match(body.perfilUsuario.conteudoHtml,/Descrição &lt;teste&gt; do aluno/);
+      assert.equal(body.perfilUsuario.nome,rascunhoPaciente.nome);
+      assert.equal(body.perfilUsuario.telefone,rascunhoPaciente.celular);
+      assert.equal(body.perfilUsuario.dataNascimento,rascunhoPaciente.dataNascimento);
+      assert.equal(body.perfilUsuario.condicoes,rascunhoPaciente.condicoes);
+      assert.match(body.perfilUsuario.conteudoHtml,/Descrição &lt;teste&gt; do paciente/);
       assert.deepEqual(body.profissionais,[]);
       return paciente;
     }
     throw new Error('Rota inesperada '+rota);
-  },{hash:'#equipe',rascunho:rascunhoAluno});
+  },{hash:'#equipe',rascunho:rascunhoPaciente});
   t.after(p.close);
   assert.equal(p.el('parte-equipe').hidden,false);
-  assert.equal(p.el('resultados-equipe-aluno').querySelectorAll('input').length,0);
-  assert.equal(p.el('continuar-aluno').disabled,false);
-  await p.click('continuar-aluno');
-  assert.equal(p.location.href,'dashboard.html?alunoCriado=5');
+  assert.equal(p.el('resultados-equipe-paciente').querySelectorAll('input').length,0);
+  assert.equal(p.el('continuar-paciente').disabled,false);
+  await p.click('continuar-paciente');
+  assert.equal(p.location.href,'dashboard.html?pacienteCriado=5');
   assert.equal(p.sessionStorage.getItem('oficina.paciente'),null);
   const gravacoes=p.chamadas.filter(c=>c.method==='POST');
   assert.equal(gravacoes.length,1);
@@ -248,11 +248,11 @@ test('cadastro convida somente os outros profissionais selecionados',async t=>{
     if(rota.startsWith('/usuario/buscar'))return[usuario,{id:3,tipoUsuario:'PROFISSIONAL',perfil:{nome:'Colega'}}];
     if(rota==='/paciente/criar'){assert.deepEqual(body.profissionais,[3]);return paciente;}
     throw new Error(rota);
-  },{hash:'#equipe',rascunho:rascunhoAluno});
+  },{hash:'#equipe',rascunho:rascunhoPaciente});
   t.after(p.close);
-  p.el('resultados-equipe-aluno').querySelector('input[value="3"]').click();
-  await p.click('continuar-aluno');
-  assert.equal(p.location.href,'dashboard.html?alunoCriado=5');
+  p.el('resultados-equipe-paciente').querySelector('input[value="3"]').click();
+  await p.click('continuar-paciente');
+  assert.equal(p.location.href,'dashboard.html?pacienteCriado=5');
   assert.equal(p.chamadas.filter(c=>c.method==='POST').length,1);
 });
 
@@ -261,20 +261,20 @@ test('falha ao criar preserva os dados e não indica sucesso',async t=>{
     if(rota.startsWith('/usuario/buscar'))return[];
     if(rota==='/paciente/criar')return new Response(JSON.stringify({message:'Cadastro indisponível'}),{status:503});
     throw new Error(rota);
-  },{hash:'#equipe',rascunho:rascunhoAluno});
-  t.after(p.close);await p.click('continuar-aluno');
+  },{hash:'#equipe',rascunho:rascunhoPaciente});
+  t.after(p.close);await p.click('continuar-paciente');
   assert.match(p.location.href,/criar_paciente.html/);
   assert.ok(p.sessionStorage.getItem('oficina.paciente'));
   assert.equal(p.el('pagina-erro').hidden,false);
-  assert.equal(p.el('continuar-aluno').disabled,false);
+  assert.equal(p.el('continuar-paciente').disabled,false);
 });
 
-test('lista confirma o aluno retornado pela API e permite abrir seu perfil',async t=>{
+test('lista confirma o paciente retornado pela API e permite abrir seu perfil',async t=>{
   const p=await pagina('dashboard.html','dashboard.js',async({rota})=>{
     if(rota==='/paciente')return[paciente];
     if(rota==='/meta?idPaciente=5')return[];
     throw new Error(rota);
-  },{query:'?alunoCriado=5'});
+  },{query:'?pacienteCriado=5'});
   t.after(p.close);
   assert.equal(p.el('pacientes-lista').querySelectorAll('article').length,1);
   assert.match(p.el('pacientes-lista').textContent,/Paciente Teste/);
@@ -283,12 +283,12 @@ test('lista confirma o aluno retornado pela API e permite abrir seu perfil',asyn
   assert.equal(p.location.href,'metas.html?paciente=5');
 });
 
-test('aluno continua visível se a consulta das metas falhar',async t=>{
+test('paciente continua visível se a consulta das metas falhar',async t=>{
   const p=await pagina('dashboard.html','dashboard.js',async({rota})=>{
     if(rota==='/paciente')return[paciente];
     if(rota==='/meta?idPaciente=5')return new Response('{}',{status:503});
     throw new Error(rota);
-  },{query:'?alunoCriado=5'});
+  },{query:'?pacienteCriado=5'});
   t.after(p.close);
   assert.equal(p.el('pacientes-lista').querySelectorAll('article').length,1);
   assert.match(p.el('pacientes-lista').textContent,/Indisponível/);
@@ -301,7 +301,7 @@ test('lista vazia não inventa vínculo a partir do endereço e atualiza ao volt
     if(rota==='/paciente')return ++consultas===1?[]:[paciente];
     if(rota==='/meta?idPaciente=5')return[];
     throw new Error(rota);
-  },{query:'?alunoCriado=5'});
+  },{query:'?pacienteCriado=5'});
   t.after(p.close);
   assert.equal(p.el('pacientes-lista').children.length,0);
   assert.doesNotMatch(p.el('pagina-erro').textContent,/adicionado/);
@@ -311,59 +311,59 @@ test('lista vazia não inventa vínculo a partir do endereço e atualiza ao volt
   assert.equal(p.el('pacientes-lista').querySelectorAll('article').length,1);
 });
 
-test('cadastro do aluno valida cada seção, volta sem perder dados e permanece na mesma página',async t=>{
+test('cadastro do paciente valida cada seção, volta sem perder dados e permanece na mesma página',async t=>{
   const p=await pagina('criar_paciente.html','paciente.js',async({rota})=>{throw new Error('Rota inesperada '+rota);});t.after(p.close);
-  await p.submit('patientForm');assert.equal(p.el('parte-dados-aluno').hidden,false);
-  for(const id of ['nome','email','celular','dataNascimento'])p.el(id).value=rascunhoAluno[id];
+  await p.submit('patientForm');assert.equal(p.el('parte-dados-paciente').hidden,false);
+  for(const id of ['nome','email','celular','dataNascimento'])p.el(id).value=rascunhoPaciente[id];
   await p.submit('patientForm');
-  assert.equal(p.el('parte-dados-aluno').hidden,true);assert.equal(p.el('parte-acompanhamento').hidden,false);
+  assert.equal(p.el('parte-dados-paciente').hidden,true);assert.equal(p.el('parte-acompanhamento').hidden,false);
   assert.equal(p.el('condicao').disabled,false);
   assert.match(p.location.href,/criar_paciente.html/);
   p.el('condicao').value='   ';p.el('problemas').value='   ';await p.submit('patientForm');
   assert.equal(p.el('parte-acompanhamento').hidden,false);
   p.el('condicao').value='Contexto salvo';p.el('problemas').value='Dificuldades preservadas';
-  await p.click('voltar-etapa-aluno');
-  assert.equal(p.el('nome').value,rascunhoAluno.nome);assert.equal(p.el('parte-dados-aluno').hidden,false);
+  await p.click('voltar-etapa-paciente');
+  assert.equal(p.el('nome').value,rascunhoPaciente.nome);assert.equal(p.el('parte-dados-paciente').hidden,false);
   await p.submit('patientForm');assert.equal(p.el('condicao').value,'Contexto salvo');
   assert.equal(p.chamadas.filter(c=>c.method==='POST').length,0);
 });
 
-test('cadastro do aluno bloqueia data futura antes de avançar',async t=>{
+test('cadastro do paciente bloqueia data futura antes de avançar',async t=>{
   const p=await pagina('criar_paciente.html','paciente.js',async()=>[]);t.after(p.close);
-  for(const id of ['nome','email','celular','dataNascimento'])p.el(id).value=rascunhoAluno[id];
+  for(const id of ['nome','email','celular','dataNascimento'])p.el(id).value=rascunhoPaciente[id];
   p.el('dataNascimento').value='2999-01-01';await p.submit('patientForm');
-  assert.equal(p.el('parte-dados-aluno').hidden,false);
+  assert.equal(p.el('parte-dados-paciente').hidden,false);
   assert.equal(p.chamadas.filter(c=>c.method==='POST').length,0);
 });
 
 test('convites persistem ao voltar e recarregar, inclusive quando a pesquisa muda',async t=>{
-  const handler=async({rota})=>{if(rota.startsWith('/usuario/buscar'))return[{id:3,tipoUsuario:'PROFISSIONAL',perfil:{nome:'Colega'}},{id:6,tipoUsuario:'PACIENTE',perfil:{nome:'Aluno'}}];throw new Error(rota);};
-  const p=await pagina('criar_paciente.html','paciente.js',handler,{hash:'#equipe',rascunho:rascunhoAluno});t.after(p.close);
-  assert.equal(p.el('resultados-equipe-aluno').querySelectorAll('input').length,1);
-  p.el('resultados-equipe-aluno').querySelector('input').click();await settle();
-  await p.click('voltar-etapa-aluno');assert.equal(p.el('parte-acompanhamento').hidden,false);
-  await p.submit('patientForm');assert.equal(p.el('resultados-equipe-aluno').querySelector('input').checked,true);
+  const handler=async({rota})=>{if(rota.startsWith('/usuario/buscar'))return[{id:3,tipoUsuario:'PROFISSIONAL',perfil:{nome:'Colega'}},{id:6,tipoUsuario:'PACIENTE',perfil:{nome:'Paciente'}}];throw new Error(rota);};
+  const p=await pagina('criar_paciente.html','paciente.js',handler,{hash:'#equipe',rascunho:rascunhoPaciente});t.after(p.close);
+  assert.equal(p.el('resultados-equipe-paciente').querySelectorAll('input').length,1);
+  p.el('resultados-equipe-paciente').querySelector('input').click();await settle();
+  await p.click('voltar-etapa-paciente');assert.equal(p.el('parte-acompanhamento').hidden,false);
+  await p.submit('patientForm');assert.equal(p.el('resultados-equipe-paciente').querySelector('input').checked,true);
   const rascunho=JSON.parse(p.sessionStorage.getItem('oficina.paciente'));
   const q=await pagina('criar_paciente.html','paciente.js',handler,{hash:'#equipe',rascunho});t.after(q.close);
-  assert.equal(q.el('resultados-equipe-aluno').querySelector('input').checked,true);
-  q.el('selecionados-equipe-aluno').querySelector('button').click();await settle();
-  assert.equal(q.el('resultados-equipe-aluno').querySelector('input').checked,false);
+  assert.equal(q.el('resultados-equipe-paciente').querySelector('input').checked,true);
+  q.el('selecionados-equipe-paciente').querySelector('button').click();await settle();
+  assert.equal(q.el('resultados-equipe-paciente').querySelector('input').checked,false);
 });
 
-test('duplo envio cria o aluno uma vez e mantém a página bloqueada enquanto aguarda',async t=>{
+test('duplo envio cria o paciente uma vez e mantém a página bloqueada enquanto aguarda',async t=>{
   let liberar;const espera=new Promise(r=>{liberar=r;});let criacoes=0;
   const p=await pagina('criar_paciente.html','paciente.js',async({rota})=>{
     if(rota.startsWith('/usuario/buscar'))return[];
     if(rota==='/paciente/criar'){criacoes++;await espera;return paciente;}
     throw new Error(rota);
-  },{hash:'#equipe',rascunho:rascunhoAluno});t.after(p.close);
+  },{hash:'#equipe',rascunho:rascunhoPaciente});t.after(p.close);
   await Promise.all([p.submit('patientForm'),p.submit('patientForm')]);
-  assert.equal(criacoes,1);assert.equal(p.el('continuar-aluno').disabled,true);
-  assert.equal(p.el('voltar-etapa-aluno').disabled,true);
-  liberar();await settle();assert.equal(p.location.href,'dashboard.html?alunoCriado=5');
+  assert.equal(criacoes,1);assert.equal(p.el('continuar-paciente').disabled,true);
+  assert.equal(p.el('voltar-etapa-paciente').disabled,true);
+  liberar();await settle();assert.equal(p.location.href,'dashboard.html?pacienteCriado=5');
 });
 
-test('falha na foto preserva o aluno salvo e tenta somente o upload novamente',async t=>{
+test('falha na foto preserva o paciente salvo e tenta somente o upload novamente',async t=>{
   let uploads=0;
   const p=await pagina('criar_paciente.html','paciente.js',async({rota,body})=>{
     if(rota.startsWith('/usuario/buscar'))return[];
@@ -373,26 +373,26 @@ test('falha na foto preserva o aluno salvo e tenta somente o upload novamente',a
       return uploads===1?new Response(JSON.stringify({message:'Upload indisponível'}),{status:503}):{urlFotoPerfil:'/usuario/foto?id=5'};
     }
     throw new Error(rota);
-  },{hash:'#equipe',rascunho:{...rascunhoAluno,foto:'data:image/png;base64,aW1hZ2Vt',fotoNome:'foto.png'}});t.after(p.close);
+  },{hash:'#equipe',rascunho:{...rascunhoPaciente,foto:'data:image/png;base64,aW1hZ2Vt',fotoNome:'foto.png'}});t.after(p.close);
   await p.submit('patientForm');assert.equal(uploads,1);
   assert.equal(JSON.parse(p.sessionStorage.getItem('oficina.paciente')).salvoId,5);
-  assert.match(p.el('pagina-erro').textContent,/Aluno salvo e vinculado/);
-  assert.equal(p.el('voltar-etapa-aluno').hidden,true);
+  assert.match(p.el('pagina-erro').textContent,/Paciente salvo e vinculado/);
+  assert.equal(p.el('voltar-etapa-paciente').hidden,true);
   await p.submit('patientForm');assert.equal(uploads,2);
   assert.equal(p.chamadas.filter(c=>c.rota==='/paciente/criar').length,1);
-  assert.equal(p.location.href,'dashboard.html?alunoCriado=5');
+  assert.equal(p.location.href,'dashboard.html?pacienteCriado=5');
 });
 
 test('endereço antigo de equipe retoma a terceira seção sem gravar no servidor',async t=>{
-  const p=await pagina('adicione_profissional.html','adicionar_profissional.js',async()=>{throw new Error('Não deve consultar API');},{query:'?cadastro=1',rascunho:rascunhoAluno});t.after(p.close);
+  const p=await pagina('adicione_profissional.html','adicionar_profissional.js',async()=>{throw new Error('Não deve consultar API');},{query:'?cadastro=1',rascunho:rascunhoPaciente});t.after(p.close);
   assert.equal(p.location.href,'criar_paciente.html#equipe');assert.equal(p.chamadas.length,0);
 });
 
-test('conexões profissionais continuam enviando solicitações fora do cadastro de alunos',async t=>{
+test('conexões profissionais continuam enviando solicitações fora do cadastro de pacientes',async t=>{
   const p=await pagina('adicione_profissional.html','adicionar_profissional.js',async({rota,body})=>{
-    if(rota.startsWith('/usuario-aluno?'))return[];
+    if(rota.startsWith('/usuario-paciente?'))return[];
     if(rota.startsWith('/usuario/buscar'))return[{id:3,tipoUsuario:'PROFISSIONAL',perfil:{nome:'Colega'}}];
-    if(rota==='/usuario-aluno/criar'){assert.deepEqual(body,{usuarioDestinatario:{id:3}});return{id:8};}
+    if(rota==='/usuario-paciente/criar'){assert.deepEqual(body,{usuarioDestinatario:{id:3}});return{id:8};}
     throw new Error(rota);
   });t.after(p.close);
   p.el('profissionais-lista').querySelector('input').click();await p.click('criarBtn');
@@ -400,9 +400,9 @@ test('conexões profissionais continuam enviando solicitações fora do cadastro
   assert.equal(p.chamadas.filter(c=>c.rota==='/paciente/criar').length,0);
 });
 
-test('conta de aluno não pode usar o cadastro de outros alunos',async t=>{
+test('conta de paciente não pode usar o cadastro de outros pacientes',async t=>{
   const p=await pagina('criar_paciente.html','paciente.js',async()=>[],{usuarioSessao:{...paciente,tipoUsuario:'PACIENTE'}});t.after(p.close);
-  assert.equal(p.el('continuar-aluno').disabled,true);
+  assert.equal(p.el('continuar-paciente').disabled,true);
   assert.match(p.el('pagina-erro').textContent,/Só profissionais/);
   await p.submit('patientForm');assert.equal(p.chamadas.filter(c=>c.method==='POST').length,0);
 });

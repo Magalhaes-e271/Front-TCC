@@ -3,27 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Novo aluno | OficinaAprender+</title>
+    <title>Novo paciente | OficinaAprender+</title>
     <link rel="stylesheet" href="../assets/css/global.css" />
     <link rel="stylesheet" href="../assets/css/criar_paciente.css" />
     <script src="../assets/js/tema.js"></script>
   </head>
-  <body class="cadastro-aluno">
-    <main class="aluno-card">
-      <header class="card-header aluno-cabecalho">
+  <body class="cadastro-paciente">
+    <main class="paciente-card">
+      <header class="card-header paciente-cabecalho">
         <a
           class="btn-voltar"
           href="dashboard.html"
-          aria-label="Voltar à lista de alunos"
+          aria-label="Voltar à lista de pacientes"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m14 6-6 6 6 6M8 12h12"></path>
           </svg>
         </a>
         <a class="marca" href="dashboard.html">Oficina<span>Aprender+</span></a>
-        <span class="selo">Novo aluno</span>
+        <span class="selo">Novo paciente</span>
       </header>
-      <div class="aluno-layout">
+      <div class="paciente-layout">
         <aside class="guia-cadastro" aria-labelledby="titulo-guia">
           <div class="guia-introducao">
             <span class="icone-guia" aria-hidden="true">
@@ -35,17 +35,17 @@
               </svg>
             </span>
             <p class="sobretitulo">UM NOVO COMEÇO</p>
-            <h2 id="titulo-guia">Cada aluno,<br />uma trajetória.</h2>
+            <h2 id="titulo-guia">Cada paciente,<br />uma trajetória.</h2>
             <p>
               Organize as primeiras informações para acompanhar a aprendizagem
               com mais cuidado.
             </p>
           </div>
-          <ol class="passos-aluno" aria-label="Etapas do cadastro do aluno">
+          <ol class="passos-paciente" aria-label="Etapas do cadastro do paciente">
             <li aria-current="step">
               <span class="passo-numero" aria-hidden="true">01</span>
               <div>
-                <strong>Dados do aluno</strong
+                <strong>Dados do paciente</strong
                 ><span>Identificação e contato</span>
               </div>
             </li>
@@ -77,12 +77,12 @@
             >
           </p>
         </aside>
-        <section class="aluno-conteudo" aria-labelledby="titulo-pagina">
-          <div class="introducao-aluno">
-            <p class="sobretitulo" id="etapa-aluno" aria-live="polite">
-              ETAPA 1 DE 3 · DADOS DO ALUNO
+        <section class="paciente-conteudo" aria-labelledby="titulo-pagina">
+          <div class="introducao-paciente">
+            <p class="sobretitulo" id="etapa-paciente" aria-live="polite">
+              ETAPA 1 DE 3 · DADOS DO PACIENTE
             </p>
-            <h1 id="titulo-pagina" tabindex="-1">Vamos conhecer o aluno</h1>
+            <h1 id="titulo-pagina" tabindex="-1">Vamos conhecer o paciente</h1>
             <p id="introducao-etapa">
               Comece pela identificação e pelos dados de contato. Nas próximas
               etapas, você complementa o acompanhamento e a equipe.
@@ -90,18 +90,18 @@
           </div>
           <form id="patientForm" novalidate>
             <section
-              id="parte-dados-aluno"
-              class="parte-aluno"
-              aria-labelledby="titulo-dados-aluno"
+              id="parte-dados-paciente"
+              class="parte-paciente"
+              aria-labelledby="titulo-dados-paciente"
             >
-              <h2 id="titulo-dados-aluno" class="sr-only">Dados do aluno</h2>
-              <fieldset class="dados-aluno">
+              <h2 id="titulo-dados-paciente" class="sr-only">Dados do paciente</h2>
+              <fieldset class="dados-paciente">
                 <legend>Informações pessoais</legend>
                 <p class="campos-obrigatorios">
                   Os campos com <span aria-hidden="true">*</span> são
                   obrigatórios.
                 </p>
-                <div class="campos-aluno">
+                <div class="campos-paciente">
                   <div class="campo campo-inteiro">
                     <input
                       id="nome"
@@ -148,17 +148,17 @@
                       aria-describedby="email-ajuda"
                       required
                     />
-                    <label for="email">E-mail do aluno *</label>
-                    <span id="email-ajuda" class="ajuda-aluno"
+                    <label for="email">E-mail do paciente *</label>
+                    <span id="email-ajuda" class="ajuda-paciente"
                       >Esse e-mail será usado na ativação do acesso do
-                      aluno.</span
+                      paciente.</span
                     >
                   </div>
                 </div>
               </fieldset>
-              <fieldset class="foto-aluno">
-                <legend>Foto de identificação <span>Opcional</span></legend>
-                <div class="foto-conteudo-aluno">
+              <fieldset class="foto-paciente">
+                <legend>Foto de identificação *</legend>
+                <div class="foto-conteudo-paciente">
                   <div class="foto-miniatura">
                     <span id="foto-placeholder" aria-hidden="true"
                       ><svg viewBox="0 0 32 32">
@@ -166,16 +166,16 @@
                         <path d="M6 29v-3a10 10 0 0 1 20 0v3"></path></svg
                     ></span>
                     <img
-                      id="aluno-foto-preview"
-                      alt="Prévia da foto do aluno"
+                      id="paciente-foto-preview"
+                      alt="Prévia da foto do paciente"
                       width="88"
                       height="88"
                       hidden
                     />
                   </div>
-                  <div class="foto-acoes-aluno">
+                  <div class="foto-acoes-paciente">
                     <p id="foto-ajuda">PNG, JPEG ou GIF. Até 2 MB.</p>
-                    <div class="foto-botoes-aluno">
+                    <div class="foto-botoes-paciente">
                       <label class="selecionar-foto" for="foto-paciente">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                           <path
@@ -195,8 +195,8 @@
                         />
                       </label>
                       <button
-                        id="remover-foto-aluno"
-                        class="remover-foto-aluno"
+                        id="remover-foto-paciente"
+                        class="remover-foto-paciente"
                         type="button"
                         hidden
                       >
@@ -218,16 +218,16 @@
             </section>
             <section
               id="parte-acompanhamento"
-              class="parte-aluno"
+              class="parte-paciente"
               aria-labelledby="titulo-acompanhamento"
               hidden
             >
               <h2 id="titulo-acompanhamento">Contexto e necessidades</h2>
               <p class="campos-obrigatorios">
-                Conte o que é importante para acompanhar o aluno. Os campos com
+                Conte o que é importante para acompanhar o paciente. Os campos com
                 * são obrigatórios.
               </p>
-              <div class="campos-aluno">
+              <div class="campos-paciente">
                 <div class="campo campo-inteiro">
                   <input
                     id="condicao"
@@ -238,8 +238,8 @@
                     required
                     aria-describedby="condicao-ajuda"
                   />
-                  <label for="condicao">Condições do aluno *</label>
-                  <span id="condicao-ajuda" class="ajuda-aluno"
+                  <label for="condicao">Condições do paciente *</label>
+                  <span id="condicao-ajuda" class="ajuda-paciente"
                     >Informe as condições e necessidades relevantes para o
                     acompanhamento.</span
                   >
@@ -254,51 +254,51 @@
                     aria-describedby="problemas-ajuda"
                   ></textarea>
                   <label for="problemas">Descrição e dificuldades *</label>
-                  <span id="problemas-ajuda" class="ajuda-aluno"
+                  <span id="problemas-ajuda" class="ajuda-paciente"
                     >Descreva os desafios e as informações que podem ajudar a
                     equipe.</span
                   >
                 </div>
               </div>
-              <p class="aviso-vinculo-aluno">
-                Ao concluir o cadastro, o aluno será vinculado automaticamente a
+              <p class="aviso-vinculo-paciente">
+                Ao concluir o cadastro, o paciente será vinculado automaticamente a
                 você. Convidar outros profissionais é opcional.
               </p>
             </section>
             <section
               id="parte-equipe"
-              class="parte-aluno"
+              class="parte-paciente"
               aria-labelledby="titulo-equipe"
               hidden
             >
-              <h2 id="titulo-equipe">Quem acompanha o aluno?</h2>
+              <h2 id="titulo-equipe">Quem acompanha o paciente?</h2>
               <p class="campos-obrigatorios">
                 Você já faz parte da equipe. Se quiser, convide outros
-                profissionais para acompanhar o aluno.
+                profissionais para acompanhar o paciente.
               </p>
               <div class="profissional-automatico">
                 <span class="selo-equipe">Vínculo automático</span>
                 <strong id="profissional-criador"
                   >Seu perfil profissional</strong
                 >
-                <span>O aluno será adicionado à sua lista ao concluir.</span>
+                <span>O paciente será adicionado à sua lista ao concluir.</span>
               </div>
-              <div class="busca-equipe-aluno">
+              <div class="busca-equipe-paciente">
                 <div class="campo">
                   <input
-                    id="buscar-equipe-aluno"
+                    id="buscar-equipe-paciente"
                     type="search"
                     placeholder=" "
                     maxlength="255"
                     disabled
                   />
-                  <label for="buscar-equipe-aluno"
+                  <label for="buscar-equipe-paciente"
                     >Nome ou e-mail do profissional</label
                   >
                 </div>
                 <button
-                  id="pesquisar-equipe-aluno"
-                  class="botao-equipe-aluno"
+                  id="pesquisar-equipe-paciente"
+                  class="botao-equipe-paciente"
                   type="button"
                   disabled
                 >
@@ -306,32 +306,32 @@
                 </button>
               </div>
               <p
-                id="estado-equipe-aluno"
-                class="ajuda-aluno"
+                id="estado-equipe-paciente"
+                class="ajuda-paciente"
                 role="status"
                 aria-live="polite"
               ></p>
               <div
-                id="resultados-equipe-aluno"
-                class="resultados-equipe-aluno"
+                id="resultados-equipe-paciente"
+                class="resultados-equipe-paciente"
                 role="group"
                 aria-label="Profissionais disponíveis"
               ></div>
-              <div class="selecao-equipe-aluno">
+              <div class="selecao-equipe-paciente">
                 <p
-                  id="contador-equipe-aluno"
-                  class="ajuda-aluno"
+                  id="contador-equipe-paciente"
+                  class="ajuda-paciente"
                   aria-live="polite"
                 >
                   Nenhum convite selecionado.
                 </p>
                 <ul
-                  id="selecionados-equipe-aluno"
-                  class="selecionados-equipe-aluno"
+                  id="selecionados-equipe-paciente"
+                  class="selecionados-equipe-paciente"
                   aria-label="Profissionais selecionados"
                 ></ul>
               </div>
-              <p class="aviso-vinculo-aluno">
+              <p class="aviso-vinculo-paciente">
                 Os profissionais convidados precisarão aceitar o convite. Você
                 pode concluir sem adicionar outros profissionais.
               </p>
@@ -343,31 +343,31 @@
               tabindex="-1"
               hidden
             ></p>
-            <div class="acoes-aluno">
+            <div class="acoes-paciente">
               <button
-                id="voltar-etapa-aluno"
-                class="voltar-etapa-aluno"
+                id="voltar-etapa-paciente"
+                class="voltar-etapa-paciente"
                 type="button"
                 hidden
               >
                 ← Voltar
               </button>
-              <span id="contador-aluno" class="contador-aluno"
+              <span id="contador-paciente" class="contador-paciente"
                 >Próximo: acompanhamento</span
               >
               <button
-                id="continuar-aluno"
-                class="btn-continuar-aluno"
+                id="continuar-paciente"
+                class="btn-continuar-paciente"
                 type="submit"
                 disabled
               >
-                <span id="continuar-texto-aluno">Continuar</span>
+                <span id="continuar-texto-paciente">Continuar</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M4 12h16m-6-6 6 6-6 6"></path>
                 </svg>
               </button>
             </div>
-            <p class="nota-cadastro-aluno">
+            <p class="nota-cadastro-paciente">
               Ao concluir, os dados, a descrição e os convites serão enviados ao
               servidor.
             </p>
@@ -375,7 +375,7 @@
         </section>
       </div>
     </main>
-    <p class="assinatura-aluno">Cuidado, organização e aprendizagem.</p>
+    <p class="assinatura-paciente">Cuidado, organização e aprendizagem.</p>
     <script src="../assets/js/config.js"></script>
     <script src="../assets/js/utils.js"></script>
     <script src="../assets/js/paciente.js"></script>

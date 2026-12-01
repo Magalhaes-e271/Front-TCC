@@ -24,10 +24,10 @@ test('erros textuais e JSON são lidos uma vez e preservam mensagens',async()=>{
   await a.api.login(login.email,'x');estado=1;await assert.rejects(a.api.post('/usuario/criar',{}),/E-mail duplicado/);
   estado=2;await assert.rejects(a.api.get('/paciente/12'),/Paciente não autorizado/);assert.ok(a.api.usuario());
 });
-test('401 limpa sessão e rascunho de paciente e leva ao login',async()=>{
+test('401 não bloqueia ou limpa a edição temporariamente',async()=>{
   let logado=false;const a=ambiente(async()=>logado?new Response('{"message":"Sessão expirada."}',{status:401}):new Response(JSON.stringify(retornoLogin),{status:200}));
   await a.api.login(login.email,'x');a.sessionStorage.setItem('oficina.paciente','{"nome":"Teste"}');logado=true;
-  await assert.rejects(a.api.get('/usuario/me'),/expirada/);assert.equal(a.location.destino,'login.html');assert.equal(a.localStorage.getItem('oficina.sessao'),null);assert.equal(a.sessionStorage.getItem('oficina.paciente'),null);
+  await assert.rejects(a.api.get('/usuario/me'),/expirada/);assert.equal(a.location.destino,undefined);assert.ok(a.localStorage.getItem('oficina.sessao'));assert.equal(a.sessionStorage.getItem('oficina.paciente'),'{"nome":"Teste"}');
 });
 test('multipart usa o boundary do navegador e não um Content-Type JSON',async()=>{
   const chamadas=[];const a=ambiente(async(url,op)=>{chamadas.push(op);return new Response(JSON.stringify(retornoLogin),{status:200})});

@@ -265,7 +265,7 @@ function preencherPaciente(p) {
   document.getElementById("expand-descricao").hidden = !temDescricao;
   if (!temDescricao)
     campoDescricao.textContent =
-      "Ainda não há uma descrição cadastrada para o aluno.";
+      "Ainda não há uma descrição cadastrada para o paciente.";
 }
 
 // toggle descrição do paciente
@@ -1137,7 +1137,7 @@ function renderizarColaboracao() {
   select.value = autores.has(atual) ? atual : "todos";
   document.getElementById("colab-resumo").textContent = colaboradores.size
     ? `${colaboradores.size} ${colaboradores.size === 1 ? "profissional com metas nesta trilha" : "profissionais construindo esta trilha"}`
-    : "Metas compartilhadas do aluno";
+    : "Metas compartilhadas do paciente";
   const avatares = document.getElementById("colab-autores");
   avatares.replaceChildren();
   [...colaboradores.values()].slice(0, 6).forEach((p) => {

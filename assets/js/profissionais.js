@@ -144,12 +144,12 @@
 
         if (acao === "aceitar") {
           await window.Oficina.put(
-              `/usuario-aluno/${id}/aceitar`,
+              `/usuario-paciente/${id}/aceitar`,
               {}
           );
         } else {
           await window.Oficina.delete(
-              `/usuario-aluno/${id}`
+              `/usuario-paciente/${id}`
           );
         }
 
@@ -410,7 +410,7 @@
         }
 
         const resposta = await window.Oficina.get(
-            "/usuario-aluno"
+            "/usuario-paciente"
         );
 
         if (!Array.isArray(resposta)) {

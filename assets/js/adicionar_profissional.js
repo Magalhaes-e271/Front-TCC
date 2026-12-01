@@ -281,7 +281,7 @@
         }
 
         const relacoes = await window.Oficina.get(
-          "/usuario-aluno?tipoRelacao=PROFISSIONAL_PROFISSIONAL",
+          "/usuario-paciente?tipoRelacao=PROFISSIONAL_PROFISSIONAL",
         );
 
         if (!Array.isArray(relacoes)) {
@@ -345,7 +345,7 @@
 
       try {
         for (const id of [...selecionados.keys()]) {
-          await window.Oficina.post("/usuario-aluno/criar", {
+          await window.Oficina.post("/usuario-paciente/criar", {
             usuarioDestinatario: { id },
           });
 

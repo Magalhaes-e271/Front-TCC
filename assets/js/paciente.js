@@ -14,12 +14,12 @@
     "problemas",
   ];
   const partes = [
-    "parte-dados-aluno",
+    "parte-dados-paciente",
     "parte-acompanhamento",
     "parte-equipe",
   ].map(el);
-  const avancar = el("continuar-aluno");
-  const voltar = el("voltar-etapa-aluno");
+  const avancar = el("continuar-paciente");
+  const voltar = el("voltar-etapa-paciente");
   const campoFoto = el("foto-paciente");
   const selecionados = new Map();
   let usuario,
@@ -74,11 +74,11 @@
           !pronto || Boolean(salvoId) || (ocupado && etapa === 2);
       }),
     );
-    el("pesquisar-equipe-aluno").disabled ||= buscando;
+    el("pesquisar-equipe-paciente").disabled ||= buscando;
     avancar.disabled = !pronto || ocupado;
     voltar.disabled = ocupado || Boolean(salvoId);
     voltar.hidden = etapa === 0 || Boolean(salvoId);
-    el("continuar-texto-aluno").textContent = ocupado
+    el("continuar-texto-paciente").textContent = ocupado
       ? "Aguarde…"
       : etapa === 2
         ? salvoId
@@ -92,26 +92,26 @@
     partes.forEach((parte, i) => {
       parte.hidden = i !== etapa;
     });
-    document.querySelectorAll(".passos-aluno li").forEach((item, i) => {
+    document.querySelectorAll(".passos-paciente li").forEach((item, i) => {
       if (i === etapa) item.setAttribute("aria-current", "step");
       else item.removeAttribute("aria-current");
     });
-    el("etapa-aluno").textContent = [
-      "ETAPA 1 DE 3 · DADOS DO ALUNO",
+    el("etapa-paciente").textContent = [
+      "ETAPA 1 DE 3 · DADOS DO PACIENTE",
       "ETAPA 2 DE 3 · ACOMPANHAMENTO",
       "ETAPA 3 DE 3 · EQUIPE DE APOIO",
     ][etapa];
     el("titulo-pagina").textContent = [
-      "Vamos conhecer o aluno",
-      "Conte sobre o aluno",
+      "Vamos conhecer o paciente",
+      "Conte sobre o paciente",
       "Uma equipe para acompanhar",
     ][etapa];
     el("introducao-etapa").textContent = [
       "Comece pela identificação e pelos dados de contato. Você pode voltar e ajustar as informações antes de concluir.",
       "Registre as condições e dificuldades para orientar o acompanhamento.",
-      "Revise quem vai acompanhar o aluno e conclua o cadastro.",
+      "Revise quem vai acompanhar o paciente e conclua o cadastro.",
     ][etapa];
-    el("contador-aluno").textContent = [
+    el("contador-paciente").textContent = [
       "Próximo: acompanhamento",
       "Próximo: equipe de apoio",
       "Etapa 3 de 3",
@@ -146,9 +146,9 @@
     el("foto-erro").hidden = !texto;
   }
   function mostrarFoto(origem, nome) {
-    el("aluno-foto-preview").hidden = !origem;
-    if (origem) el("aluno-foto-preview").src = origem;
-    else el("aluno-foto-preview").removeAttribute("src");
+    el("paciente-foto-preview").hidden = !origem;
+    if (origem) el("paciente-foto-preview").src = origem;
+    else el("paciente-foto-preview").removeAttribute("src");
     el("foto-placeholder").hidden = Boolean(origem);
     el("foto-nome").textContent =
       nome ||
@@ -158,7 +158,7 @@
     el("foto-botao-texto").textContent = origem
       ? "Trocar foto"
       : "Escolher foto";
-    el("remover-foto-aluno").hidden = !origem && !campoFoto.files.length;
+    el("remover-foto-paciente").hidden = !origem && !campoFoto.files.length;
   }
   function liberarFoto() {
     if (urlFoto) {
@@ -191,10 +191,10 @@
     return dados;
   }
   function renderizarEquipe() {
-    const lista = el("resultados-equipe-aluno");
+    const lista = el("resultados-equipe-paciente");
     lista.replaceChildren();
     resultados.forEach((profissional) => {
-      const label = criar("label", "", "opcao-equipe-aluno");
+      const label = criar("label", "", "opcao-equipe-paciente");
       const check = criar("input");
       check.type = "checkbox";
       check.value = String(profissional.id);
@@ -226,7 +226,7 @@
       label.append(check, dados);
       lista.append(label);
     });
-    const chips = el("selecionados-equipe-aluno");
+    const chips = el("selecionados-equipe-paciente");
     chips.replaceChildren();
     selecionados.forEach((profissional) => {
       const item = criar("li");
@@ -249,7 +249,7 @@
       item.append(botao);
       chips.append(item);
     });
-    el("contador-equipe-aluno").textContent = selecionados.size
+    el("contador-equipe-paciente").textContent = selecionados.size
       ? `${selecionados.size} ${selecionados.size === 1 ? "convite selecionado" : "convites selecionados"}.`
       : "Nenhum convite selecionado.";
     sincronizar();
@@ -259,12 +259,12 @@
     const pedido = ++sequenciaBusca;
     buscando = true;
     sincronizar();
-    el("resultados-equipe-aluno").setAttribute("aria-busy", "true");
-    el("estado-equipe-aluno").textContent = "Pesquisando profissionais…";
+    el("resultados-equipe-paciente").setAttribute("aria-busy", "true");
+    el("estado-equipe-paciente").textContent = "Pesquisando profissionais…";
     try {
       const encontrados = await Oficina.get(
         "/usuario/buscar?nome=" +
-          encodeURIComponent(el("buscar-equipe-aluno").value.trim()),
+          encodeURIComponent(el("buscar-equipe-paciente").value.trim()),
       );
       if (pedido !== sequenciaBusca) return;
       if (!Array.isArray(encontrados))
@@ -289,18 +289,18 @@
         });
       });
       resultados = [...unicos.values()];
-      el("estado-equipe-aluno").textContent = resultados.length
+      el("estado-equipe-paciente").textContent = resultados.length
         ? `${resultados.length} ${resultados.length === 1 ? "profissional disponível" : "profissionais disponíveis"}.`
         : "Nenhum profissional encontrado. Você pode pesquisar outro nome ou concluir sem convites.";
     } catch (e) {
       if (pedido !== sequenciaBusca) return;
       resultados = [];
-      el("estado-equipe-aluno").textContent =
+      el("estado-equipe-paciente").textContent =
         `${e.message} Tente pesquisar novamente ou conclua sem convites.`;
     } finally {
       if (pedido === sequenciaBusca) {
         buscando = false;
-        el("resultados-equipe-aluno").setAttribute("aria-busy", "false");
+        el("resultados-equipe-paciente").setAttribute("aria-busy", "false");
         renderizarEquipe();
       }
     }
@@ -320,7 +320,7 @@
       });
       const id = Number(paciente?.id);
       if (!Number.isSafeInteger(id) || id <= 0)
-        throw new Error("O servidor não retornou o identificador do aluno.");
+        throw new Error("O servidor não retornou o identificador do paciente.");
       salvoId = id;
       dados.salvoId = id;
       guardar(dados);
@@ -337,18 +337,18 @@
         );
       } catch (e) {
         throw new Error(
-          `Aluno salvo e vinculado a você. A foto não foi enviada: ${e.message} Clique em Tentar enviar a foto para tentar novamente.`,
+          `Paciente salvo e vinculado a você. A foto não foi enviada: ${e.message} Clique em Tentar enviar a foto para tentar novamente.`,
         );
       }
     }
     sessionStorage.removeItem(chave);
-    location.href = "dashboard.html?alunoCriado=" + encodeURIComponent(salvoId);
+    location.href = "dashboard.html?pacienteCriado=" + encodeURIComponent(salvoId);
   }
 
   try {
     usuario = await Oficina.exigirSessao();
     if (usuario.tipoUsuario !== "PROFISSIONAL")
-      throw new Error("Só profissionais podem cadastrar alunos.");
+      throw new Error("Só profissionais podem cadastrar pacientes.");
     const dados = ler();
     ids.forEach((id) => {
       el(id).value = dados[id === "condicao" ? "condicoes" : id] || "";
@@ -388,7 +388,7 @@
       mostrarEtapa(2, false);
       Oficina.mensagem(
         erro,
-        "Aluno já salvo e vinculado a você. Conclua o envio da foto.",
+        "Paciente já salvo e vinculado a você. Conclua o envio da foto.",
         "info",
       );
     } else if (
@@ -419,12 +419,12 @@
       urlFoto = URL.createObjectURL(file);
       mostrarFoto(urlFoto, file.name);
     });
-    el("aluno-foto-preview").addEventListener("error", () => {
+    el("paciente-foto-preview").addEventListener("error", () => {
       mostrarFoto(null, campoFoto.files[0]?.name);
       if (campoFoto.files.length)
         mensagemFoto("Não foi possível abrir essa imagem. Escolha outra foto.");
     });
-    el("remover-foto-aluno").addEventListener("click", () => {
+    el("remover-foto-paciente").addEventListener("click", () => {
       try {
         const atual = ler();
         delete atual.foto;
@@ -440,10 +440,10 @@
       }
     });
     window.addEventListener("pagehide", liberarFoto);
-    el("pesquisar-equipe-aluno").addEventListener("click", () => {
+    el("pesquisar-equipe-paciente").addEventListener("click", () => {
       void pesquisarEquipe();
     });
-    el("buscar-equipe-aluno").addEventListener("keydown", (event) => {
+    el("buscar-equipe-paciente").addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
         event.preventDefault();
         void pesquisarEquipe();

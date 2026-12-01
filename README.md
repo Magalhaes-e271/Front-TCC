@@ -1,6 +1,6 @@
 # Oficina Aprender — site
 
-Interface em HTML, CSS e JavaScript integrada à API da pasta `../servidor`. Inclui cadastro de alunos em três seções na mesma página, metas colaborativas com várias dependências e login com segundo fator opcional. Todos os recursos visuais são locais; a sessão usa o token Bearer recebido da API.
+Interface em HTML, CSS e JavaScript integrada à API da pasta `../servidor`. Inclui cadastro de pacientes em três seções na mesma página, metas colaborativas com várias dependências e login com segundo fator opcional. Todos os recursos visuais são locais; a sessão usa o token Bearer recebido da API.
 
 ## Executar
 
